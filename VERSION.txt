@@ -1,4 +1,4 @@
-Patch: 2.14.194
-Reference: 2.14.193
-Scope: Dolores portrait asset only
+Version: 2.14.195
+Base code: 2.14.193
+Portrait source: 2.14.194
 Status: prepared; not deployed

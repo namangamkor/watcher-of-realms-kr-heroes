@@ -7006,7 +7006,7 @@
         "factionEn": "Infernal Blast",
         "lord": false,
         "sortOrder": 26,
-        "portrait": "./infernal-blast-hq-26-dolores.webp"
+        "portrait": "./dolores-portrait-v214195.webp"
       }
     ],
     "collectionValue": 3,
@@ -7061,7 +7061,8 @@
       "source": "https://fastidious.gg/heroes/dolores",
       "reviewedAt": "2026-10-01",
       "recommendationBasis": "Fastidious 영웅별 1순위"
-    }
+    },
+    "portrait": "./dolores-portrait-v214195.webp"
   },
   {
     "id": "dr-van-helsing",
