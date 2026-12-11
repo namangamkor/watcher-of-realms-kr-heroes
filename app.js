@@ -1,3 +1,4 @@
+// v2.14.197: Ratcher registration, collection value 3.0, and synchronized hero requests.
 // v2.14.174: Mobile-friendly collapsible skill cards on hero detail pages; data and hero portraits unchanged.
 // v2.14.174: Akira selected WebP portrait in both factions and details; synchronized hero data/cache.
 // v2.14.174: Akira Korean-server skills/awakenings, home activity synchronization.
@@ -16,7 +17,7 @@
 // v2.14.12: owner-confirmed update priority. First 46 are explicitly ordered.
 // Remaining heroes retain source-data order; no release/update dates are inferred.
 // Use the same baseline as the Worker when activity timestamps are equal.
-const heroDisplayOrder = ["estrid","gwendolyn","rorkesh","garroq","amelia-ainsworth","rosalia","oakenvar","beirasia","ezio-della-notte","evie-frye","bayek","eivor-varinsdottir","kassandra","ezio-auditore","cainan","jezebelle","vera","lulu","clarissa","gu-shi","su-yue","janus-grismore","oren","solaris","dane","graves-greybeard","gul-drak","akirastar","violetta-vane","gretchen","guan-yu","sergei","pierre","ruen-hollow","khadgrim","aedrin","rivenhald","leikan","lady-mina","count-dracula","dr-van-helsing","kane","eirlys","sythra","ne-zha","erlang-shen","draelyn","valara","astrael","moriden","nerissa","nastya","numera","abomination","abyss","admiral-claw","aeon","aeris","ai","ain","ajax","alaura","alistair","anai","anora","apsan","aracha","ardea","ardeth","ares","arrogance","artemis","atrox","aurelius-gale","autumn","aveline","aylin","azhor","azzoth","baron","beatrix","beelzebub","boreas","borut","brienne","brokkir","brunor","calista","calypso","camille","captain-reve","carnelian","carosa","cassiel","cerberus","constance","corven","crach","cutter","cyclone","cyrene","cyrus","daemon","dagna","dahlia","dalyn","dassomi","decimus","deimos","demi","diaochan","dolores","drayga","drogo","durza","edith","elddr","eliza","elowyn","elukas","elysia","eona","esme","eunomia","ezareth","ezryn","faelin","falcia","fenris","ferssi","filippa","ghan","gisele","glacius","gluttony","gonkba","greed","harpun","hatssut","helga","hex","hollow","idril","imani","ingrid","init","iovar","isolde","janqhar","jeera","jorge","kaede","kai","kalina","khamet","kigiri","kineza","king-harz","knight-arlott","komodo","kria","krodor","lady-alexandra","laseer","laurel","laya","liam","lightlocke","lili","livian","lord-phineas","lu-bu","lucius","lugaru","luneria","lust","lynx","lyra","magda","magmus","malrik","malvira","marri","maul","maw","meriel","midan","morene","morrigan","myca","nauvras","nazeem","niro","nisalt","nissandei","nocturne","nyx","olague","orim","osiren","pelagios","praetus","pyros","raiden","raizan","razaak","regulus","rex","rhox","rork","rygar","sadie","salazar","sargak","scorch","selene","selkath","serephina","setram","shamir","silas","solcadens","soleil","sorzus","sun-wukong","talin","talula","tazira","thallen","theowin","thunkles","titus","torodor","trusk","twinfiend","twyla","uredin","valderon","valeriya","valkyra","vargus","varro-draccus","velisse","venoma","vierna","vixera","vlad-draculea","vladov","volka","voltus","vorn","voroth","vortex","wrath","xaris","xasny","xena","ymiret","yuri","zelus","zilitu"];
+const heroDisplayOrder = ["ratcher","estrid","gwendolyn","rorkesh","garroq","amelia-ainsworth","rosalia","oakenvar","beirasia","ezio-della-notte","evie-frye","bayek","eivor-varinsdottir","kassandra","ezio-auditore","cainan","jezebelle","vera","lulu","clarissa","gu-shi","su-yue","janus-grismore","oren","solaris","dane","graves-greybeard","gul-drak","akirastar","violetta-vane","gretchen","guan-yu","sergei","pierre","ruen-hollow","khadgrim","aedrin","rivenhald","leikan","lady-mina","count-dracula","dr-van-helsing","kane","eirlys","sythra","ne-zha","erlang-shen","draelyn","valara","astrael","moriden","nerissa","nastya","numera","abomination","abyss","admiral-claw","aeon","aeris","ai","ain","ajax","alaura","alistair","anai","anora","apsan","aracha","ardea","ardeth","ares","arrogance","artemis","atrox","aurelius-gale","autumn","aveline","aylin","azhor","azzoth","baron","beatrix","beelzebub","boreas","borut","brienne","brokkir","brunor","calista","calypso","camille","captain-reve","carnelian","carosa","cassiel","cerberus","constance","corven","crach","cutter","cyclone","cyrene","cyrus","daemon","dagna","dahlia","dalyn","dassomi","decimus","deimos","demi","diaochan","dolores","drayga","drogo","durza","edith","elddr","eliza","elowyn","elukas","elysia","eona","esme","eunomia","ezareth","ezryn","faelin","falcia","fenris","ferssi","filippa","ghan","gisele","glacius","gluttony","gonkba","greed","harpun","hatssut","helga","hex","hollow","idril","imani","ingrid","init","iovar","isolde","janqhar","jeera","jorge","kaede","kai","kalina","khamet","kigiri","kineza","king-harz","knight-arlott","komodo","kria","krodor","lady-alexandra","laseer","laurel","laya","liam","lightlocke","lili","livian","lord-phineas","lu-bu","lucius","lugaru","luneria","lust","lynx","lyra","magda","magmus","malrik","malvira","marri","maul","maw","meriel","midan","morene","morrigan","myca","nauvras","nazeem","niro","nisalt","nissandei","nocturne","nyx","olague","orim","osiren","pelagios","praetus","pyros","raiden","raizan","razaak","regulus","rex","rhox","rork","rygar","sadie","salazar","sargak","scorch","selene","selkath","serephina","setram","shamir","silas","solcadens","soleil","sorzus","sun-wukong","talin","talula","tazira","thallen","theowin","thunkles","titus","torodor","trusk","twinfiend","twyla","uredin","valderon","valeriya","valkyra","vargus","varro-draccus","velisse","venoma","vierna","vixera","vlad-draculea","vladov","volka","voltus","vorn","voroth","vortex","wrath","xaris","xasny","xena","ymiret","yuri","zelus","zilitu"];
 const heroDisplayRank = new Map(heroDisplayOrder.map((id, index) => [id, index]));
 let heroActivity = new Map();
 function heroActivityTime(id) {
@@ -180,7 +181,7 @@ function collectionIconSvg(icon) {
 
 
 function getExclusiveArtifactStats(heroList) {
-  const getArtifact = (hero) => hero.recommendedArtifact || hero.exclusiveArtifact || null;
+  const getArtifact = (hero) => hero.recommendedArtifact || hero.exclusiveArtifact || hero.recommendedArtifacts?.find(artifact => artifact && (artifact.nameKr || artifact.nameEn)) || null;
   const entries = heroList.filter((hero) => {
     const artifact = getArtifact(hero);
     return Boolean(artifact && (artifact.nameKr || artifact.nameEn));
@@ -707,14 +708,14 @@ try {
 
 // Keep the server-rendered cards visible until both sources are ready.
 // A partial render with heroes.json but no activity briefly restores the old order.
-const recentUpdatesPromise = fetch("/api/recent-updates?v=2.14.180", { cache: "no-store" })
+const recentUpdatesPromise = fetch("/api/recent-updates?v=2.14.197", { cache: "no-store" })
   .then((response) => {
     if (!response.ok) throw new Error("recent updates load failed");
     return response.json();
   })
   .catch((error) => { console.warn(error); return null; });
 
-const heroesPromise = fetch("./heroes.json?v=2.14.180", { cache: "no-store" })
+const heroesPromise = fetch("./heroes.json?v=2.14.197", { cache: "no-store" })
   .then((response) => {
     if (!response.ok) throw new Error("heroes.json load failed");
     return response.json();
